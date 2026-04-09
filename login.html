@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropertyHub - Login / Sign Up</title>
+    <meta name="description" content="Login or create an account on PropertyHub to browse, list, and manage rental properties.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+    <!-- Animated Background -->
+    <div class="auth-bg">
+        <div class="auth-bg-shape shape-1"></div>
+        <div class="auth-bg-shape shape-2"></div>
+        <div class="auth-bg-shape shape-3"></div>
+    </div>
+
+    <div class="auth-container">
+        <!-- Left Panel - Branding -->
+        <div class="auth-branding">
+            <div class="auth-branding-content">
+                <div class="auth-logo">
+                    <i class="fas fa-home"></i>
+                    <span>PropertyHub</span>
+                </div>
+                <h1>Find Your Dream Home</h1>
+                <p>Join thousands of users who trust PropertyHub to find their perfect rental property.</p>
+
+                <div class="auth-features">
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div>
+                            <h4>Search Properties</h4>
+                            <p>Browse thousands of verified listings</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h4>Save Favorites</h4>
+                            <p>Bookmark properties you love</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <h4>List Your Property</h4>
+                            <p>Reach millions of potential tenants</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Forms -->
+        <div class="auth-forms">
+            <div class="auth-form-wrapper">
+                <!-- Tab Switcher -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab" data-tab="login">Login</button>
+                    <button class="auth-tab" id="signupTab" data-tab="signup">Sign Up</button>
+                    <div class="auth-tab-indicator" id="tabIndicator"></div>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth-form active" id="loginForm" novalidate>
+                    <div class="auth-form-header">
+                        <h2>Welcome back!</h2>
+                        <p>Enter your credentials to access your account</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="loginEmail" required placeholder="you@example.com">
+                        </div>
+                        <span class="form-error">Enter a valid email address</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password" minlength="6">
+                            <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="form-error">Password must be at least 6 characters</span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full auth-submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+
+                    <div class="auth-divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="social-btn google-btn">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button type="button" class="social-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </button>
+                    </div>
+
+                    <p class="auth-switch-text">
+                        Don't have an account? <a href="#" id="goToSignup">Sign up</a>
+                    </p>
+                </form>
+
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm" novalidate>
+                    <div class="auth-form-header">
+                        <h2>Create Account</h2>
+                        <p>Fill in the details to get started</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signupFirstName">First Name</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="signupFirstName" required placeholder="First name">
+                            </div>
+                            <span class="form-error">Enter your first name</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupLastName">Last Name</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="signupLastName" required placeholder="Last name">
+                            </div>
+                            <span class="form-error">Enter your last name</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signupEmail" required placeholder="you@example.com">
+                        </div>
+                        <span class="form-error">Enter a valid email address</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPhone">Phone Number</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="signupPhone" required pattern="[0-9]{10}" placeholder="9876543210">
+                        </div>
+                        <span class="form-error">Enter a valid 10-digit phone number</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signupPassword" required placeholder="Create a password" minlength="6">
+                            <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="form-error">Password must be at least 6 characters</span>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signupConfirmPassword" required placeholder="Confirm your password">
+                        </div>
+                        <span class="form-error">Passwords do not match</span>
+                    </div>
+
+                    <label class="checkbox-label terms-checkbox">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary btn-full auth-submit-btn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+
+                    <p class="auth-switch-text">
+                        Already have an account? <a href="#" id="goToLogin">Login</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

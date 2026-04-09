@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropertyHub - Property Rental Marketplace</title>
+    <meta name="description" content="PropertyHub - Find and list rental properties. Browse apartments, villas, houses and studios for rent in Bangalore and across India.">
+    <meta name="keywords" content="property, rental, apartment, house, villa, studio, bangalore, rent, real estate">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="PropertyHub - Property Rental Marketplace">
+    <meta property="og:description" content="Discover thousands of rental properties. Browse apartments, villas, houses and studios for rent.">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-home"></i>
+                <span>PropertyHub</span>
+            </div>
+            
+            <div class="nav-search" role="search">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search properties by location..."
+                    class="search-input"
+                    aria-label="Search properties"
+                >
+                <button class="search-btn" id="searchBtn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="nav-btn" id="favoritesBtn" aria-label="View favorites">
+                    <i class="fas fa-heart"></i>
+                    <span id="favoriteCount">0</span>
+                </button>
+                <button class="nav-btn" id="postPropertyBtn" aria-label="Post a new property">
+                    <i class="fas fa-plus"></i> Post Property
+                </button>
+                <button class="nav-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+
+                <!-- Login button (shown when logged out) -->
+                <a href="login.html" class="nav-btn" id="loginBtn" aria-label="Login or Sign up">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+
+                <!-- User profile menu (shown when logged in) -->
+                <div class="user-menu hidden" id="userMenu">
+                    <button class="user-avatar-btn" id="userAvatarBtn" aria-label="User menu">
+                        <div class="user-avatar-circle" id="userInitials">YA</div>
+                        <span id="userDisplayName">User</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.625rem;"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <p id="dropdownFullName">User Name</p>
+                            <span id="dropdownEmail">user@email.com</span>
+                        </div>
+                        <button class="user-dropdown-item" id="myProfileBtn">
+                            <i class="fas fa-user"></i> My Profile
+                        </button>
+                        <button class="user-dropdown-item" id="myListingsBtn">
+                            <i class="fas fa-building"></i> My Listings
+                        </button>
+                        <button class="user-dropdown-item logout" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Perfect Home</h1>
+            <p>Discover thousands of rental properties in your area</p>
+            <div class="hero-search">
+                <input 
+                    type="text" 
+                    placeholder="Enter location, price, or property type..."
+                    class="hero-input"
+                    id="heroSearchInput"
+                    aria-label="Search properties by location, price, or type"
+                >
+                <button class="hero-search-btn" id="heroSearchBtn" aria-label="Search properties">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section" aria-label="Property filters">
+        <div class="filters-container">
+            <div class="filter-group">
+                <label for="priceFilter">Price Range</label>
+                <select id="priceFilter" class="filter-select">
+                    <option value="">All Prices</option>
+                    <option value="0-10000">₹0 - ₹10,000</option>
+                    <option value="10000-20000">₹10,000 - ₹20,000</option>
+                    <option value="20000-50000">₹20,000 - ₹50,000</option>
+                    <option value="50000-Infinity">₹50,000+</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="typeFilter">Property Type</label>
+                <select id="typeFilter" class="filter-select">
+                    <option value="">All Types</option>
+                    <option value="apartment">Apartment</option>
+                    <option value="house">House</option>
+                    <option value="villa">Villa</option>
+                    <option value="studio">Studio</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="bedroomFilter">Bedrooms</label>
+                <select id="bedroomFilter" class="filter-select">
+                    <option value="">All Bedrooms</option>
+                    <option value="1">1 BHK</option>
+                    <option value="2">2 BHK</option>
+                    <option value="3">3 BHK</option>
+                    <option value="4">4+ BHK</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortFilter">Sort By</label>
+                <select id="sortFilter" class="filter-select">
+                    <option value="">Default</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="area-low">Area: Small to Large</option>
+                    <option value="area-high">Area: Large to Small</option>
+                    <option value="bedrooms">Bedrooms</option>
+                </select>
+            </div>
+
+            <button id="clearFiltersBtn" class="clear-filters-btn" aria-label="Clear all filters">
+                <i class="fas fa-redo"></i> Clear Filters
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Results Info -->
+        <div class="results-info">
+            <div class="results-header">
+                <h2>Available Properties</h2>
+                <button id="showAllBtn" class="btn btn-secondary show-all-btn" style="display: none;">
+                    <i class="fas fa-th"></i> Show All Properties
+                </button>
+            </div>
+            <p id="resultCount">Showing <span id="resultNumber">0</span> properties</p>
+        </div>
+
+        <!-- Skeleton Loading -->
+        <section id="skeletonGrid" class="properties-grid" style="display: none;">
+            <div class="property-card skeleton-card">
+                <div class="skeleton-image skeleton-animate"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line skeleton-animate" style="width: 60%;"></div>
+                    <div class="skeleton-line skeleton-animate" style="width: 80%;"></div>
+                    <div class="skeleton-line skeleton-animate" style="width: 40%;"></div>
+                    <div class="skeleton-line-short skeleton-animate"></div>
+                </div>
+            </div>
+            <div class="property-card skeleton-card">
+                <div class="skeleton-image skeleton-animate"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line skeleton-animate" style="width: 70%;"></div>
+                    <div class="skeleton-line skeleton-animate" style="width: 90%;"></div>
+                    <div class="skeleton-line skeleton-animate" style="width: 50%;"></div>
+                    <div class="skeleton-line-short skeleton-animate"></div>
+                </div>
+            </div>
+            <div class="property-card skeleton-card">
+                <div class="skeleton-image skeleton-animate"></div>
+                <div class="skeleton-content">
+                    <div class="skeleton-line skeleton-animate" style="width: 55%;"></div>
+                    <div class="skeleton-line skeleton-animate" style="width: 75%;"></div>
+                    <div class="skeleton-line skeleton-animate" style="width: 45%;"></div>
+                    <div class="skeleton-line-short skeleton-animate"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Grid -->
+        <section id="propertiesGrid" class="properties-grid" aria-label="Property listings">
+            <!-- Properties will be dynamically inserted here -->
+        </section>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>No Properties Found</h3>
+            <p>Try adjusting your search filters or explore all available properties.</p>
+            <button id="resetFiltersBtn" class="btn btn-primary">Reset Filters</button>
+        </div>
+    </main>
+
+    <!-- Property Details Modal -->
+    <div id="propertyModal" class="modal" role="dialog" aria-modal="true" aria-label="Property details">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="Property" class="modal-image" loading="lazy">
+                <button class="modal-favorite-btn" id="modalFavoriteBtn" aria-label="Toggle favorite">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <div class="modal-price">
+                    <span id="modalPrice"></span>/month
+                </div>
+                <div class="modal-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="modalLocation"></span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-door-open"></i>
+                        <span id="modalBedrooms"></span> Bedrooms
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-shower"></i>
+                        <span id="modalBathrooms"></span> Bathrooms
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-ruler"></i>
+                        <span id="modalArea"></span> sqft
+                    </div>
+                </div>
+                <div class="modal-amenities">
+                    <h3>Amenities</h3>
+                    <ul id="modalAmenities"></ul>
+                </div>
+                <div class="modal-description">
+                    <h3>Description</h3>
+                    <p id="modalDescription"></p>
+                </div>
+                <div class="modal-landlord">
+                    <h3>Landlord Information</h3>
+                    <div class="landlord-info">
+                        <div class="landlord-avatar" id="modalLandlordAvatar"></div>
+                        <div>
+                            <p class="landlord-name" id="modalLandlordName"></p>
+                            <p class="landlord-contact">
+                                <i class="fas fa-phone"></i> <span id="modalLandlordPhone"></span>
+                            </p>
+                            <p class="landlord-contact">
+                                <i class="fas fa-envelope"></i> <span id="modalLandlordEmail"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="contactBtn">
+                        <i class="fas fa-phone"></i> Contact Landlord
+                    </button>
+                    <button class="btn btn-secondary" id="shareBtn">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Property Modal -->
+    <div id="postPropertyModal" class="modal" role="dialog" aria-modal="true" aria-label="Post new property">
+        <div class="modal-content post-property-modal">
+            <button class="modal-close" id="closePostModal" aria-label="Close modal">&times;</button>
+            <h2>Post a New Property</h2>
+            <form id="postPropertyForm" novalidate>
+                <div class="form-group">
+                    <label for="propTitle">Property Title</label>
+                    <input type="text" id="propTitle" required placeholder="e.g., Beautiful 2 BHK near Metro">
+                    <span class="form-error">Please enter a property title</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="propLocation">Location</label>
+                    <input type="text" id="propLocation" required placeholder="e.g., Whitefield, Bangalore">
+                    <span class="form-error">Please enter a location</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propPrice">Price (₹/month)</label>
+                        <input type="number" id="propPrice" required min="0" placeholder="e.g., 25000">
+                        <span class="form-error">Please enter a valid price</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="propType">Property Type</label>
+                        <select id="propType" required>
+                            <option value="">Select Type</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="house">House</option>
+                            <option value="villa">Villa</option>
+                            <option value="studio">Studio</option>
+                        </select>
+                        <span class="form-error">Please select a property type</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propBedrooms">Bedrooms</label>
+                        <input type="number" id="propBedrooms" required min="1" placeholder="e.g., 2">
+                        <span class="form-error">Enter at least 1 bedroom</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="propBathrooms">Bathrooms</label>
+                        <input type="number" id="propBathrooms" required min="1" placeholder="e.g., 1">
+                        <span class="form-error">Enter at least 1 bathroom</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="propArea">Area (sqft)</label>
+                        <input type="number" id="propArea" required min="1" placeholder="e.g., 1200">
+                        <span class="form-error">Please enter the area</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="propDescription">Description</label>
+                    <textarea id="propDescription" required placeholder="Describe the property..." rows="4"></textarea>
+                    <span class="form-error">Please add a description</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Amenities</label>
+                    <div class="amenities-checkbox">
+                        <label><input type="checkbox" value="WiFi"> WiFi</label>
+                        <label><input type="checkbox" value="Parking"> Parking</label>
+                        <label><input type="checkbox" value="AC"> AC</label>
+                        <label><input type="checkbox" value="Gym"> Gym</label>
+                        <label><input type="checkbox" value="Pool"> Pool</label>
+                        <label><input type="checkbox" value="Security"> Security</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="propImage">Image URL</label>
+                    <input type="url" id="propImage" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label for="landlordName">Your Name</label>
+                    <input type="text" id="landlordName" required placeholder="Full Name">
+                    <span class="form-error">Please enter your name</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="landlordPhone">Phone</label>
+                        <input type="tel" id="landlordPhone" required pattern="[0-9]{10}" placeholder="9876543210">
+                        <span class="form-error">Enter a valid 10-digit phone number</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="landlordEmail">Email</label>
+                        <input type="email" id="landlordEmail" required placeholder="you@example.com">
+                        <span class="form-error">Enter a valid email address</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Post Property</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About PropertyHub</h4>
+                <p>Your trusted platform for finding and listing rental properties.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#browse">Browse Properties</a></li>
+                    <li><a href="#post">Post Property</a></li>
+                    <li><a href="#help">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@propertyhub.com</p>
+                <p>Phone: +91 9876543210</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PropertyHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
